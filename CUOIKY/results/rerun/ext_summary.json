@@ -1,0 +1,20 @@
+{
+  "result": [
+    {
+      "expressions": [
+        {
+          "value": {
+            "abac_false_allow": 0,
+            "abac_false_deny": 0,
+            "total": 14
+          },
+          "text": "data.dvr.compare.ext_summary",
+          "location": {
+            "row": 1,
+            "col": 1
+          }
+        }
+      ]
+    }
+  ]
+}

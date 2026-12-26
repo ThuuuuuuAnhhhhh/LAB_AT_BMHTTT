@@ -1,0 +1,260 @@
+{
+ "mut": [
+  {
+   "id": "M01",
+   "group": "mut",
+   "note": "Customer reads own invoice (resource type not defined)",
+   "expected": false,
+   "input": {
+    "subject": {
+     "role": "Customer",
+     "username": "alice"
+    },
+    "resource": {
+     "type": "invoice",
+     "owner": "alice"
+    },
+    "action": "read"
+   }
+  },
+  {
+   "id": "M02",
+   "group": "mut",
+   "note": "Employee reads order whose owner field equals own name",
+   "expected": false,
+   "input": {
+    "subject": {
+     "role": "Employee",
+     "username": "emp1"
+    },
+    "resource": {
+     "type": "order",
+     "owner": "emp1"
+    },
+    "action": "read"
+   }
+  },
+  {
+   "id": "M03",
+   "group": "mut",
+   "note": "Chef updates role on an undefined resource type",
+   "expected": false,
+   "input": {
+    "subject": {
+     "role": "Chef",
+     "username": "bob"
+    },
+    "resource": {
+     "type": "invoice",
+     "new_role": "Customer"
+    },
+    "action": "update"
+   }
+  },
+  {
+   "id": "M04",
+   "group": "mut",
+   "note": "Chef deletes on user_role resource (action not defined)",
+   "expected": false,
+   "input": {
+    "subject": {
+     "role": "Chef",
+     "username": "bob"
+    },
+    "resource": {
+     "type": "user_role",
+     "new_role": "Employee"
+    },
+    "action": "delete"
+   }
+  },
+  {
+   "id": "M05",
+   "group": "mut",
+   "note": "Owner updates an undefined resource type",
+   "expected": false,
+   "input": {
+    "subject": {
+     "role": "Customer",
+     "username": "alice"
+    },
+    "resource": {
+     "type": "invoice",
+     "owner": "alice",
+     "fields": [
+      "note"
+     ]
+    },
+    "action": "update"
+   }
+  },
+  {
+   "id": "M06",
+   "group": "mut",
+   "note": "Owner deletes own profile (action not defined)",
+   "expected": false,
+   "input": {
+    "subject": {
+     "role": "Customer",
+     "username": "alice"
+    },
+    "resource": {
+     "type": "profile",
+     "owner": "alice",
+     "fields": []
+    },
+    "action": "delete"
+   }
+  },
+  {
+   "id": "M07",
+   "group": "mut",
+   "note": "Apply action on an undefined resource type with a clean context",
+   "expected": false,
+   "input": {
+    "subject": {
+     "role": "Customer",
+     "username": "alice"
+    },
+    "resource": {
+     "type": "order"
+    },
+    "action": "apply",
+    "context": {
+     "coupon_used": false,
+     "apply_count_last_hour": 0
+    }
+   }
+  },
+  {
+   "id": "M08",
+   "group": "mut",
+   "note": "Read action on coupon with a clean context",
+   "expected": false,
+   "input": {
+    "subject": {
+     "role": "Customer",
+     "username": "alice"
+    },
+    "resource": {
+     "type": "coupon"
+    },
+    "action": "read",
+    "context": {
+     "coupon_used": false,
+     "apply_count_last_hour": 0
+    }
+   }
+  },
+  {
+   "id": "M09",
+   "group": "mut",
+   "note": "Request action on an undefined resource type with a clean context",
+   "expected": false,
+   "input": {
+    "subject": {
+     "username": "anonymous"
+    },
+    "resource": {
+     "type": "order"
+    },
+    "action": "request",
+    "context": {
+     "requests_last_minute": 0
+    }
+   }
+  },
+  {
+   "id": "M10",
+   "group": "mut",
+   "note": "Read action on password_reset with a clean context",
+   "expected": false,
+   "input": {
+    "subject": {
+     "username": "anonymous"
+    },
+    "resource": {
+     "type": "password_reset"
+    },
+    "action": "read",
+    "context": {
+     "requests_last_minute": 0
+    }
+   }
+  },
+  {
+   "id": "M11",
+   "group": "mut",
+   "note": "Chef deletes admin stats (action not defined)",
+   "expected": false,
+   "input": {
+    "subject": {
+     "role": "Chef",
+     "username": "bob"
+    },
+    "resource": {
+     "type": "admin_stats"
+    },
+    "action": "delete"
+   }
+  },
+  {
+   "id": "M12",
+   "group": "mut",
+   "note": "Customer reads own order while others mass delete menu items",
+   "expected": true,
+   "input": {
+    "subject": {
+     "role": "Customer",
+     "username": "alice"
+    },
+    "resource": {
+     "type": "order",
+     "owner": "alice"
+    },
+    "action": "read",
+    "context": {
+     "menu_deletes_last_minute": 3
+    }
+   }
+  },
+  {
+   "id": "M13",
+   "group": "mut",
+   "note": "Employee updates a menu item while the delete counter is high",
+   "expected": true,
+   "input": {
+    "subject": {
+     "role": "Employee",
+     "username": "emp1"
+    },
+    "resource": {
+     "type": "menu"
+    },
+    "action": "update",
+    "context": {
+     "menu_deletes_last_minute": 3
+    }
+   }
+  },
+  {
+   "id": "M14",
+   "group": "mut",
+   "note": "Customer reads menu with an unverified token (menu is not sensitive)",
+   "expected": true,
+   "input": {
+    "subject": {
+     "role": "Customer",
+     "username": "alice"
+    },
+    "resource": {
+     "type": "menu"
+    },
+    "action": "read",
+    "context": {
+     "token_verified": false
+    }
+   }
+  }
+ ]
+}

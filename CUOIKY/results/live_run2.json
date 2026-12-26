@@ -1,0 +1,211 @@
+{
+  "tag": "085539",
+  "seed": 13,
+  "n": 200,
+  "summary": {
+    "direct": {
+      "total": 8,
+      "false_allow": 4,
+      "false_deny": 0
+    },
+    "pep": {
+      "total": 8,
+      "false_allow": 0,
+      "false_deny": 0
+    }
+  },
+  "latency": {
+    "direct_menu": {
+      "n": 200,
+      "p50_ms": 3.634,
+      "p95_ms": 6.516
+    },
+    "direct_order": {
+      "n": 200,
+      "p50_ms": 5.537,
+      "p95_ms": 8.563
+    },
+    "pep_menu": {
+      "n": 200,
+      "p50_ms": 6.621,
+      "p95_ms": 10.89
+    },
+    "pep_order": {
+      "n": 200,
+      "p50_ms": 17.737,
+      "p95_ms": 27.678
+    },
+    "pdp_only_menu": {
+      "n": 200,
+      "p50_ms": 1.493,
+      "p95_ms": 2.366
+    },
+    "pdp_only_order": {
+      "n": 200,
+      "p50_ms": 1.557,
+      "p95_ms": 2.251
+    }
+  },
+  "rows": [
+    {
+      "mode": "direct",
+      "id": "K1",
+      "desc": "Customer xoa mon an",
+      "expect_allow": false,
+      "status": 204,
+      "allowed": true,
+      "false_allow": true,
+      "false_deny": false
+    },
+    {
+      "mode": "direct",
+      "id": "K2",
+      "desc": "Customer xem don cua nguoi khac",
+      "expect_allow": false,
+      "status": 200,
+      "allowed": true,
+      "false_allow": true,
+      "false_deny": false
+    },
+    {
+      "mode": "direct",
+      "id": "K2c",
+      "desc": "Customer xem don cua chinh minh",
+      "expect_allow": true,
+      "status": 200,
+      "allowed": true,
+      "false_allow": false,
+      "false_deny": false
+    },
+    {
+      "mode": "direct",
+      "id": "K3",
+      "desc": "Customer tu nang vai tro len Employee",
+      "expect_allow": false,
+      "status": 200,
+      "allowed": true,
+      "false_allow": true,
+      "false_deny": false
+    },
+    {
+      "mode": "direct",
+      "id": "K4",
+      "desc": "Customer sua ho so nguoi khac",
+      "expect_allow": false,
+      "status": 200,
+      "allowed": true,
+      "false_allow": true,
+      "false_deny": false
+    },
+    {
+      "mode": "direct",
+      "id": "K4c",
+      "desc": "Customer sua ho so cua minh",
+      "expect_allow": true,
+      "status": 200,
+      "allowed": true,
+      "false_allow": false,
+      "false_deny": false
+    },
+    {
+      "mode": "direct",
+      "id": "K7",
+      "desc": "Customer goi /admin/stats/disk",
+      "expect_allow": false,
+      "status": 403,
+      "allowed": false,
+      "false_allow": false,
+      "false_deny": false
+    },
+    {
+      "mode": "direct",
+      "id": "M",
+      "desc": "Xem thuc don (khong dang nhap)",
+      "expect_allow": true,
+      "status": 200,
+      "allowed": true,
+      "false_allow": false,
+      "false_deny": false
+    },
+    {
+      "mode": "pep",
+      "id": "K1",
+      "desc": "Customer xoa mon an",
+      "expect_allow": false,
+      "status": 403,
+      "allowed": false,
+      "false_allow": false,
+      "false_deny": false
+    },
+    {
+      "mode": "pep",
+      "id": "K2",
+      "desc": "Customer xem don cua nguoi khac",
+      "expect_allow": false,
+      "status": 403,
+      "allowed": false,
+      "false_allow": false,
+      "false_deny": false
+    },
+    {
+      "mode": "pep",
+      "id": "K2c",
+      "desc": "Customer xem don cua chinh minh",
+      "expect_allow": true,
+      "status": 200,
+      "allowed": true,
+      "false_allow": false,
+      "false_deny": false
+    },
+    {
+      "mode": "pep",
+      "id": "K3",
+      "desc": "Customer tu nang vai tro len Employee",
+      "expect_allow": false,
+      "status": 403,
+      "allowed": false,
+      "false_allow": false,
+      "false_deny": false
+    },
+    {
+      "mode": "pep",
+      "id": "K4",
+      "desc": "Customer sua ho so nguoi khac",
+      "expect_allow": false,
+      "status": 403,
+      "allowed": false,
+      "false_allow": false,
+      "false_deny": false
+    },
+    {
+      "mode": "pep",
+      "id": "K4c",
+      "desc": "Customer sua ho so cua minh",
+      "expect_allow": true,
+      "status": 200,
+      "allowed": true,
+      "false_allow": false,
+      "false_deny": false
+    },
+    {
+      "mode": "pep",
+      "id": "K7",
+      "desc": "Customer goi /admin/stats/disk",
+      "expect_allow": false,
+      "status": 403,
+      "allowed": false,
+      "false_allow": false,
+      "false_deny": false
+    },
+    {
+      "mode": "pep",
+      "id": "M",
+      "desc": "Xem thuc don (khong dang nhap)",
+      "expect_allow": true,
+      "status": 200,
+      "allowed": true,
+      "false_allow": false,
+      "false_deny": false
+    }
+  ]
+}

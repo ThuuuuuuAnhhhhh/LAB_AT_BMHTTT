@@ -1,0 +1,11 @@
+{
+ "tool": "opa test --coverage",
+ "overall_pct": 37.2,
+ "files": {
+  "policies/authz.rego": 92.5,
+  "policies/authz_ctx.rego": 48.4,
+  "policies/authz_ctx_test.rego": 100,
+  "policies/authz_k3_k7_test.rego": 100,
+  "policies/authz_test.rego": 100
+ }
+}

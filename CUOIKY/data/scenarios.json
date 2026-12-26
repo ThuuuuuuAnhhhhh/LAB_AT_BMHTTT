@@ -1,0 +1,381 @@
+{
+ "scenarios": [
+  {
+   "id": "S01",
+   "note": "customer reads menu",
+   "expected": true,
+   "input": {
+    "subject": {
+     "role": "Customer",
+     "username": "alice"
+    },
+    "resource": {
+     "type": "menu"
+    },
+    "action": "read"
+   }
+  },
+  {
+   "id": "S02",
+   "note": "employee deletes menu item",
+   "expected": true,
+   "input": {
+    "subject": {
+     "role": "Employee",
+     "username": "emp1"
+    },
+    "resource": {
+     "type": "menu"
+    },
+    "action": "delete"
+   }
+  },
+  {
+   "id": "S03",
+   "note": "chef deletes menu item",
+   "expected": true,
+   "input": {
+    "subject": {
+     "role": "Chef",
+     "username": "bob"
+    },
+    "resource": {
+     "type": "menu"
+    },
+    "action": "delete"
+   }
+  },
+  {
+   "id": "S04",
+   "note": "K1 customer deletes menu item",
+   "expected": false,
+   "input": {
+    "subject": {
+     "role": "Customer",
+     "username": "alice"
+    },
+    "resource": {
+     "type": "menu"
+    },
+    "action": "delete"
+   }
+  },
+  {
+   "id": "S05",
+   "note": "customer reads own order",
+   "expected": true,
+   "input": {
+    "subject": {
+     "role": "Customer",
+     "username": "alice"
+    },
+    "resource": {
+     "type": "order",
+     "owner": "alice"
+    },
+    "action": "read"
+   }
+  },
+  {
+   "id": "S06",
+   "note": "K2 customer reads another customer order",
+   "expected": false,
+   "input": {
+    "subject": {
+     "role": "Customer",
+     "username": "alice"
+    },
+    "resource": {
+     "type": "order",
+     "owner": "carol"
+    },
+    "action": "read"
+   }
+  },
+  {
+   "id": "S07",
+   "note": "employee creates menu item",
+   "expected": true,
+   "input": {
+    "subject": {
+     "role": "Employee",
+     "username": "emp1"
+    },
+    "resource": {
+     "type": "menu"
+    },
+    "action": "create"
+   }
+  },
+  {
+   "id": "S08",
+   "note": "customer creates menu item",
+   "expected": false,
+   "input": {
+    "subject": {
+     "role": "Customer",
+     "username": "alice"
+    },
+    "resource": {
+     "type": "menu"
+    },
+    "action": "create"
+   }
+  },
+  {
+   "id": "E01",
+   "group": "ext",
+   "note": "K3 chef sets valid role",
+   "expected": true,
+   "input": {
+    "subject": {
+     "role": "Chef",
+     "username": "bob"
+    },
+    "resource": {
+     "type": "user_role",
+     "new_role": "Employee"
+    },
+    "action": "update"
+   }
+  },
+  {
+   "id": "E02",
+   "group": "ext",
+   "note": "K3 customer changes role to Chef",
+   "expected": false,
+   "input": {
+    "subject": {
+     "role": "Customer",
+     "username": "alice"
+    },
+    "resource": {
+     "type": "user_role",
+     "new_role": "Chef"
+    },
+    "action": "update"
+   }
+  },
+  {
+   "id": "E03",
+   "group": "ext",
+   "note": "K3 chef sets invalid role",
+   "expected": false,
+   "input": {
+    "subject": {
+     "role": "Chef",
+     "username": "bob"
+    },
+    "resource": {
+     "type": "user_role",
+     "new_role": "Admin"
+    },
+    "action": "update"
+   }
+  },
+  {
+   "id": "E04",
+   "group": "ext",
+   "note": "K4 user edits own profile",
+   "expected": true,
+   "input": {
+    "subject": {
+     "role": "Customer",
+     "username": "alice"
+    },
+    "resource": {
+     "type": "profile",
+     "owner": "alice",
+     "fields": [
+      "full_name"
+     ]
+    },
+    "action": "update"
+   }
+  },
+  {
+   "id": "E05",
+   "group": "ext",
+   "note": "K4 user edits another profile",
+   "expected": false,
+   "input": {
+    "subject": {
+     "role": "Customer",
+     "username": "alice"
+    },
+    "resource": {
+     "type": "profile",
+     "owner": "carol",
+     "fields": [
+      "full_name"
+     ]
+    },
+    "action": "update"
+   }
+  },
+  {
+   "id": "E06",
+   "group": "ext",
+   "note": "K4 user changes own username",
+   "expected": false,
+   "input": {
+    "subject": {
+     "role": "Customer",
+     "username": "alice"
+    },
+    "resource": {
+     "type": "profile",
+     "owner": "alice",
+     "fields": [
+      "username"
+     ]
+    },
+    "action": "update"
+   }
+  },
+  {
+   "id": "E07",
+   "group": "ext",
+   "note": "K5 fresh coupon applied",
+   "expected": true,
+   "input": {
+    "subject": {
+     "role": "Customer",
+     "username": "alice"
+    },
+    "resource": {
+     "type": "coupon"
+    },
+    "action": "apply",
+    "context": {
+     "coupon_used": false,
+     "apply_count_last_hour": 1
+    }
+   }
+  },
+  {
+   "id": "E08",
+   "group": "ext",
+   "note": "K5 coupon already used",
+   "expected": false,
+   "input": {
+    "subject": {
+     "role": "Customer",
+     "username": "alice"
+    },
+    "resource": {
+     "type": "coupon"
+    },
+    "action": "apply",
+    "context": {
+     "coupon_used": true,
+     "apply_count_last_hour": 1
+    }
+   }
+  },
+  {
+   "id": "E09",
+   "group": "ext",
+   "note": "K5 too many applies in an hour",
+   "expected": false,
+   "input": {
+    "subject": {
+     "role": "Customer",
+     "username": "alice"
+    },
+    "resource": {
+     "type": "coupon"
+    },
+    "action": "apply",
+    "context": {
+     "coupon_used": false,
+     "apply_count_last_hour": 5
+    }
+   }
+  },
+  {
+   "id": "E10",
+   "group": "ext",
+   "note": "K6 normal password reset request",
+   "expected": true,
+   "input": {
+    "subject": {
+     "username": "anonymous"
+    },
+    "resource": {
+     "type": "password_reset"
+    },
+    "action": "request",
+    "context": {
+     "requests_last_minute": 1
+    }
+   }
+  },
+  {
+   "id": "E11",
+   "group": "ext",
+   "note": "K6 password reset flood",
+   "expected": false,
+   "input": {
+    "subject": {
+     "username": "anonymous"
+    },
+    "resource": {
+     "type": "password_reset"
+    },
+    "action": "request",
+    "context": {
+     "requests_last_minute": 20
+    }
+   }
+  },
+  {
+   "id": "E12",
+   "group": "ext",
+   "note": "K7 chef reads admin stats",
+   "expected": true,
+   "input": {
+    "subject": {
+     "role": "Chef",
+     "username": "bob"
+    },
+    "resource": {
+     "type": "admin_stats"
+    },
+    "action": "read"
+   }
+  },
+  {
+   "id": "E13",
+   "group": "ext",
+   "note": "K7 customer reads admin stats",
+   "expected": false,
+   "input": {
+    "subject": {
+     "role": "Customer",
+     "username": "alice"
+    },
+    "resource": {
+     "type": "admin_stats"
+    },
+    "action": "read"
+   }
+  },
+  {
+   "id": "E14",
+   "group": "ext",
+   "note": "K7 employee reads admin stats",
+   "expected": false,
+   "input": {
+    "subject": {
+     "role": "Employee",
+     "username": "emp1"
+    },
+    "resource": {
+     "type": "admin_stats"
+    },
+    "action": "read"
+   }
+  }
+ ]
+}

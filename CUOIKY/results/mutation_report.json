@@ -1,0 +1,431 @@
+{
+ "summary": {
+  "mutants": 39,
+  "killed": 38,
+  "survived": 1,
+  "mutation_score_pct": 97.4,
+  "killed_only_by_heldout_or_ctx": 19,
+  "invalid_syntax": 1
+ },
+ "mutants": [
+  {
+   "line": 14,
+   "rule": "P01_menu_read",
+   "mutation": "xoa dieu kien",
+   "text": "input.resource.type == \"menu\"",
+   "status": "bi_bat",
+   "killed_by_sets": [
+    "dev",
+    "heldout",
+    "mut"
+   ]
+  },
+  {
+   "line": 15,
+   "rule": "P01_menu_read",
+   "mutation": "xoa dieu kien",
+   "text": "input.action == \"read\"",
+   "status": "bi_bat",
+   "killed_by_sets": [
+    "dev",
+    "heldout"
+   ]
+  },
+  {
+   "line": 19,
+   "rule": "P02_menu_write_staff",
+   "mutation": "xoa dieu kien",
+   "text": "input.resource.type == \"menu\"",
+   "status": "bi_bat",
+   "killed_by_sets": [
+    "dev",
+    "heldout",
+    "mut"
+   ]
+  },
+  {
+   "line": 20,
+   "rule": "P02_menu_write_staff",
+   "mutation": "xoa dieu kien",
+   "text": "input.action in {\"create\", \"update\", \"delete\"}",
+   "status": "bi_bat",
+   "killed_by_sets": [
+    "heldout"
+   ]
+  },
+  {
+   "line": 21,
+   "rule": "P02_menu_write_staff",
+   "mutation": "xoa dieu kien",
+   "text": "input.subject.role in {\"Employee\", \"Chef\"}",
+   "status": "bi_bat",
+   "killed_by_sets": [
+    "dev",
+    "heldout"
+   ]
+  },
+  {
+   "line": 25,
+   "rule": "P03_order_read_owner",
+   "mutation": "xoa dieu kien",
+   "text": "input.resource.type == \"order\"",
+   "status": "bi_bat",
+   "killed_by_sets": [
+    "mut"
+   ]
+  },
+  {
+   "line": 26,
+   "rule": "P03_order_read_owner",
+   "mutation": "xoa dieu kien",
+   "text": "input.action == \"read\"",
+   "status": "bi_bat",
+   "killed_by_sets": [
+    "heldout"
+   ]
+  },
+  {
+   "line": 27,
+   "rule": "P03_order_read_owner",
+   "mutation": "xoa dieu kien",
+   "text": "input.subject.role == \"Customer\"",
+   "status": "bi_bat",
+   "killed_by_sets": [
+    "mut"
+   ]
+  },
+  {
+   "line": 28,
+   "rule": "P03_order_read_owner",
+   "mutation": "xoa dieu kien",
+   "text": "input.resource.owner == input.subject.username",
+   "status": "bi_bat",
+   "killed_by_sets": [
+    "dev",
+    "heldout"
+   ]
+  },
+  {
+   "line": 32,
+   "rule": "P04_role_update_chef",
+   "mutation": "xoa dieu kien",
+   "text": "input.resource.type == \"user_role\"",
+   "status": "bi_bat",
+   "killed_by_sets": [
+    "mut"
+   ]
+  },
+  {
+   "line": 33,
+   "rule": "P04_role_update_chef",
+   "mutation": "xoa dieu kien",
+   "text": "input.action == \"update\"",
+   "status": "bi_bat",
+   "killed_by_sets": [
+    "mut"
+   ]
+  },
+  {
+   "line": 34,
+   "rule": "P04_role_update_chef",
+   "mutation": "xoa dieu kien",
+   "text": "input.subject.role == \"Chef\"",
+   "status": "bi_bat",
+   "killed_by_sets": [
+    "dev",
+    "heldout"
+   ]
+  },
+  {
+   "line": 35,
+   "rule": "P04_role_update_chef",
+   "mutation": "xoa dieu kien",
+   "text": "input.resource.new_role in valid_roles",
+   "status": "bi_bat",
+   "killed_by_sets": [
+    "dev",
+    "heldout"
+   ]
+  },
+  {
+   "line": 39,
+   "rule": "touches_identity",
+   "mutation": "xoa dieu kien",
+   "text": "some f in input.resource.fields",
+   "status": "loi_cu_phap"
+  },
+  {
+   "line": 40,
+   "rule": "touches_identity",
+   "mutation": "xoa dieu kien",
+   "text": "f in {\"username\", \"role\"}",
+   "status": "bi_bat",
+   "killed_by_sets": [
+    "ctx",
+    "dev",
+    "heldout"
+   ]
+  },
+  {
+   "line": 44,
+   "rule": "P05_profile_update_own",
+   "mutation": "xoa dieu kien",
+   "text": "input.resource.type == \"profile\"",
+   "status": "bi_bat",
+   "killed_by_sets": [
+    "mut"
+   ]
+  },
+  {
+   "line": 45,
+   "rule": "P05_profile_update_own",
+   "mutation": "xoa dieu kien",
+   "text": "input.action == \"update\"",
+   "status": "bi_bat",
+   "killed_by_sets": [
+    "mut"
+   ]
+  },
+  {
+   "line": 46,
+   "rule": "P05_profile_update_own",
+   "mutation": "xoa dieu kien",
+   "text": "input.subject.username == input.resource.owner",
+   "status": "bi_bat",
+   "killed_by_sets": [
+    "dev",
+    "heldout"
+   ]
+  },
+  {
+   "line": 47,
+   "rule": "P05_profile_update_own",
+   "mutation": "xoa dieu kien",
+   "text": "not touches_identity",
+   "status": "bi_bat",
+   "killed_by_sets": [
+    "dev",
+    "heldout"
+   ]
+  },
+  {
+   "line": 51,
+   "rule": "P06_coupon_apply_limited",
+   "mutation": "xoa dieu kien",
+   "text": "input.resource.type == \"coupon\"",
+   "status": "bi_bat",
+   "killed_by_sets": [
+    "mut"
+   ]
+  },
+  {
+   "line": 52,
+   "rule": "P06_coupon_apply_limited",
+   "mutation": "xoa dieu kien",
+   "text": "input.action == \"apply\"",
+   "status": "bi_bat",
+   "killed_by_sets": [
+    "mut"
+   ]
+  },
+  {
+   "line": 53,
+   "rule": "P06_coupon_apply_limited",
+   "mutation": "xoa dieu kien",
+   "text": "input.context.coupon_used == false",
+   "status": "bi_bat",
+   "killed_by_sets": [
+    "dev",
+    "heldout"
+   ]
+  },
+  {
+   "line": 54,
+   "rule": "P06_coupon_apply_limited",
+   "mutation": "xoa dieu kien",
+   "text": "input.context.apply_count_last_hour < 5",
+   "status": "bi_bat",
+   "killed_by_sets": [
+    "dev"
+   ]
+  },
+  {
+   "line": 54,
+   "rule": "P06_coupon_apply_limited",
+   "mutation": "doi < thanh <=",
+   "text": "input.context.apply_count_last_hour < 5",
+   "status": "bi_bat",
+   "killed_by_sets": [
+    "dev"
+   ]
+  },
+  {
+   "line": 58,
+   "rule": "P07_password_reset_limited",
+   "mutation": "xoa dieu kien",
+   "text": "input.resource.type == \"password_reset\"",
+   "status": "bi_bat",
+   "killed_by_sets": [
+    "mut"
+   ]
+  },
+  {
+   "line": 59,
+   "rule": "P07_password_reset_limited",
+   "mutation": "xoa dieu kien",
+   "text": "input.action == \"request\"",
+   "status": "bi_bat",
+   "killed_by_sets": [
+    "mut"
+   ]
+  },
+  {
+   "line": 60,
+   "rule": "P07_password_reset_limited",
+   "mutation": "xoa dieu kien",
+   "text": "input.context.requests_last_minute < 5",
+   "status": "bi_bat",
+   "killed_by_sets": [
+    "dev",
+    "heldout"
+   ]
+  },
+  {
+   "line": 60,
+   "rule": "P07_password_reset_limited",
+   "mutation": "doi < thanh <=",
+   "text": "input.context.requests_last_minute < 5",
+   "status": "bi_bat",
+   "killed_by_sets": [
+    "heldout"
+   ]
+  },
+  {
+   "line": 64,
+   "rule": "P08_admin_stats_chef",
+   "mutation": "xoa dieu kien",
+   "text": "input.resource.type == \"admin_stats\"",
+   "status": "bi_bat",
+   "killed_by_sets": [
+    "heldout"
+   ]
+  },
+  {
+   "line": 65,
+   "rule": "P08_admin_stats_chef",
+   "mutation": "xoa dieu kien",
+   "text": "input.action == \"read\"",
+   "status": "bi_bat",
+   "killed_by_sets": [
+    "mut"
+   ]
+  },
+  {
+   "line": 66,
+   "rule": "P08_admin_stats_chef",
+   "mutation": "xoa dieu kien",
+   "text": "input.subject.role == \"Chef\"",
+   "status": "bi_bat",
+   "killed_by_sets": [
+    "dev",
+    "heldout"
+   ]
+  },
+  {
+   "line": 71,
+   "rule": "D1_account_locked",
+   "mutation": "xoa dieu kien",
+   "text": "input.context.account_locked == true",
+   "status": "bi_bat",
+   "killed_by_sets": [
+    "ctx",
+    "dev",
+    "heldout",
+    "mut"
+   ]
+  },
+  {
+   "line": 75,
+   "rule": "D2_mass_delete",
+   "mutation": "xoa dieu kien",
+   "text": "input.resource.type == \"menu\"",
+   "status": "song_sot",
+   "killed_by_sets": []
+  },
+  {
+   "line": 76,
+   "rule": "D2_mass_delete",
+   "mutation": "xoa dieu kien",
+   "text": "input.action == \"delete\"",
+   "status": "bi_bat",
+   "killed_by_sets": [
+    "mut"
+   ]
+  },
+  {
+   "line": 77,
+   "rule": "D2_mass_delete",
+   "mutation": "xoa dieu kien",
+   "text": "input.context.menu_deletes_last_minute >= 3",
+   "status": "bi_bat",
+   "killed_by_sets": [
+    "ctx",
+    "dev"
+   ]
+  },
+  {
+   "line": 77,
+   "rule": "D2_mass_delete",
+   "mutation": "doi >= thanh >",
+   "text": "input.context.menu_deletes_last_minute >= 3",
+   "status": "bi_bat",
+   "killed_by_sets": [
+    "ctx"
+   ]
+  },
+  {
+   "line": 81,
+   "rule": "D3_untrusted_network_sensitive",
+   "mutation": "xoa dieu kien",
+   "text": "input.resource.type in {\"user_role\", \"admin_stats\"}",
+   "status": "bi_bat",
+   "killed_by_sets": [
+    "ctx"
+   ]
+  },
+  {
+   "line": 82,
+   "rule": "D3_untrusted_network_sensitive",
+   "mutation": "xoa dieu kien",
+   "text": "input.context.network_trusted == false",
+   "status": "bi_bat",
+   "killed_by_sets": [
+    "ctx",
+    "dev",
+    "heldout"
+   ]
+  },
+  {
+   "line": 87,
+   "rule": "D4_unverified_token_sensitive",
+   "mutation": "xoa dieu kien",
+   "text": "input.resource.type in {\"user_role\", \"admin_stats\", \"profile\"}",
+   "status": "bi_bat",
+   "killed_by_sets": [
+    "mut"
+   ]
+  },
+  {
+   "line": 88,
+   "rule": "D4_unverified_token_sensitive",
+   "mutation": "xoa dieu kien",
+   "text": "input.context.token_verified == false",
+   "status": "bi_bat",
+   "killed_by_sets": [
+    "ctx",
+    "dev",
+    "heldout"
+   ]
+  }
+ ]
+}

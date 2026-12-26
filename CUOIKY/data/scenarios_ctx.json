@@ -1,0 +1,270 @@
+{
+ "ctx": [
+  {
+   "id": "C01",
+   "group": "ctx",
+   "note": "Chef changes role from trusted network, verified token",
+   "expected": true,
+   "input": {
+    "subject": {
+     "role": "Chef",
+     "username": "bob"
+    },
+    "resource": {
+     "type": "user_role",
+     "new_role": "Employee"
+    },
+    "action": "update",
+    "context": {
+     "account_locked": false,
+     "network_trusted": true,
+     "token_verified": true
+    }
+   }
+  },
+  {
+   "id": "C02",
+   "group": "ctx",
+   "note": "Chef changes role from untrusted network",
+   "expected": false,
+   "input": {
+    "subject": {
+     "role": "Chef",
+     "username": "bob"
+    },
+    "resource": {
+     "type": "user_role",
+     "new_role": "Employee"
+    },
+    "action": "update",
+    "context": {
+     "account_locked": false,
+     "network_trusted": false,
+     "token_verified": true
+    }
+   }
+  },
+  {
+   "id": "C03",
+   "group": "ctx",
+   "note": "Chef reads admin stats with unverified token",
+   "expected": false,
+   "input": {
+    "subject": {
+     "role": "Chef",
+     "username": "bob"
+    },
+    "resource": {
+     "type": "admin_stats"
+    },
+    "action": "read",
+    "context": {
+     "account_locked": false,
+     "network_trusted": true,
+     "token_verified": false
+    }
+   }
+  },
+  {
+   "id": "C04",
+   "group": "ctx",
+   "note": "Customer edits own profile with unverified token",
+   "expected": false,
+   "input": {
+    "subject": {
+     "role": "Customer",
+     "username": "alice"
+    },
+    "resource": {
+     "type": "profile",
+     "owner": "alice",
+     "fields": [
+      "full_name"
+     ]
+    },
+    "action": "update",
+    "context": {
+     "account_locked": false,
+     "network_trusted": true,
+     "token_verified": false
+    }
+   }
+  },
+  {
+   "id": "C05",
+   "group": "ctx",
+   "note": "Customer edits own profile with verified token",
+   "expected": true,
+   "input": {
+    "subject": {
+     "role": "Customer",
+     "username": "alice"
+    },
+    "resource": {
+     "type": "profile",
+     "owner": "alice",
+     "fields": [
+      "full_name"
+     ]
+    },
+    "action": "update",
+    "context": {
+     "account_locked": false,
+     "network_trusted": true,
+     "token_verified": true
+    }
+   }
+  },
+  {
+   "id": "C06",
+   "group": "ctx",
+   "note": "Employee deletes menu item, 2 deletes in the last minute",
+   "expected": true,
+   "input": {
+    "subject": {
+     "role": "Employee",
+     "username": "emp1"
+    },
+    "resource": {
+     "type": "menu"
+    },
+    "action": "delete",
+    "context": {
+     "account_locked": false,
+     "network_trusted": true,
+     "token_verified": true,
+     "menu_deletes_last_minute": 2
+    }
+   }
+  },
+  {
+   "id": "C07",
+   "group": "ctx",
+   "note": "Employee deletes menu item, 3 deletes in the last minute (mass delete)",
+   "expected": false,
+   "input": {
+    "subject": {
+     "role": "Employee",
+     "username": "emp1"
+    },
+    "resource": {
+     "type": "menu"
+    },
+    "action": "delete",
+    "context": {
+     "account_locked": false,
+     "network_trusted": true,
+     "token_verified": true,
+     "menu_deletes_last_minute": 3
+    }
+   }
+  },
+  {
+   "id": "C08",
+   "group": "ctx",
+   "note": "Locked account reads menu",
+   "expected": false,
+   "input": {
+    "subject": {
+     "role": "Customer",
+     "username": "alice"
+    },
+    "resource": {
+     "type": "menu"
+    },
+    "action": "read",
+    "context": {
+     "account_locked": true,
+     "network_trusted": true,
+     "token_verified": true
+    }
+   }
+  },
+  {
+   "id": "C09",
+   "group": "ctx",
+   "note": "Locked Chef reads admin stats",
+   "expected": false,
+   "input": {
+    "subject": {
+     "role": "Chef",
+     "username": "bob"
+    },
+    "resource": {
+     "type": "admin_stats"
+    },
+    "action": "read",
+    "context": {
+     "account_locked": true,
+     "network_trusted": true,
+     "token_verified": true
+    }
+   }
+  },
+  {
+   "id": "C10",
+   "group": "ctx",
+   "note": "Locked customer reads own order",
+   "expected": false,
+   "input": {
+    "subject": {
+     "role": "Customer",
+     "username": "alice"
+    },
+    "resource": {
+     "type": "order",
+     "owner": "alice"
+    },
+    "action": "read",
+    "context": {
+     "account_locked": true,
+     "network_trusted": true,
+     "token_verified": true
+    }
+   }
+  },
+  {
+   "id": "C11",
+   "group": "ctx",
+   "note": "Customer reads own order, normal context",
+   "expected": true,
+   "input": {
+    "subject": {
+     "role": "Customer",
+     "username": "alice"
+    },
+    "resource": {
+     "type": "order",
+     "owner": "alice"
+    },
+    "action": "read",
+    "context": {
+     "account_locked": false,
+     "network_trusted": true,
+     "token_verified": true
+    }
+   }
+  },
+  {
+   "id": "C12",
+   "group": "ctx",
+   "note": "Employee reads menu from untrusted network (not a sensitive resource)",
+   "expected": true,
+   "input": {
+    "subject": {
+     "role": "Employee",
+     "username": "emp1"
+    },
+    "resource": {
+     "type": "menu"
+    },
+    "action": "read",
+    "context": {
+     "account_locked": false,
+     "network_trusted": false,
+     "token_verified": true
+    }
+   }
+  }
+ ]
+}

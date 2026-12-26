@@ -1,0 +1,47 @@
+ID    Kich ban                               Mong    Direct  PEP    
+K1    Customer xoa mon an                    chan    204     403    
+K2    Customer xem don cua nguoi khac        chan    200     403    
+K2c   Customer xem don cua chinh minh        cho     200     200    
+K3    Customer tu nang vai tro len Employee  chan    200     403    
+K4    Customer sua ho so nguoi khac          chan    200     403    
+K4c   Customer sua ho so cua minh            cho     200     200    
+K7    Customer goi /admin/stats/disk         chan    403     403    
+M     Xem thuc don (khong dang nhap)         cho     200     200    
+K5c   Ap dung ma gioi thieu lan dau          cho     200     200    
+K5    Ap dung ma gioi thieu lan thu 6 trong 1 gio chan    200     403    
+K6c   Yeu cau dat lai mat khau lan dau       cho     200     200    
+K6    Yeu cau dat lai mat khau lan thu 6 trong 1 phut chan    200     403    
+K6p   Doan PIN lan thu 6 trong 1 phut        chan    400     403    
+{"direct": {"total": 13, "false_allow": 7, "false_deny": 0}, "pep": {"total": 13, "false_allow": 0, "false_deny": 0}}
+{
+ "direct_menu": {
+  "n": 200,
+  "p50_ms": 4.335,
+  "p95_ms": 6.173
+ },
+ "direct_order": {
+  "n": 200,
+  "p50_ms": 5.529,
+  "p95_ms": 7.775
+ },
+ "pep_menu": {
+  "n": 200,
+  "p50_ms": 6.197,
+  "p95_ms": 8.638
+ },
+ "pep_order": {
+  "n": 200,
+  "p50_ms": 7.3,
+  "p95_ms": 10.069
+ },
+ "pdp_only_menu": {
+  "n": 200,
+  "p50_ms": 0.848,
+  "p95_ms": 1.196
+ },
+ "pdp_only_order": {
+  "n": 200,
+  "p50_ms": 0.841,
+  "p95_ms": 1.108
+ }
+}

@@ -1,0 +1,54 @@
+┌───────────────────────────────────────────┬────────┐
+│ samples                                   │  45396 │
+│ ns/op                                     │  24222 │
+│ B/op                                      │   4253 │
+│ allocs/op                                 │     71 │
+│ histogram_timer_rego_query_eval_ns_75%    │  15901 │
+│ histogram_timer_rego_query_eval_ns_90%    │  19810 │
+│ histogram_timer_rego_query_eval_ns_95%    │  26056 │
+│ histogram_timer_rego_query_eval_ns_99%    │  51673 │
+│ histogram_timer_rego_query_eval_ns_99.9%  │ 135698 │
+│ histogram_timer_rego_query_eval_ns_99.99% │ 137105 │
+│ histogram_timer_rego_query_eval_ns_count  │  45396 │
+│ histogram_timer_rego_query_eval_ns_max    │ 137105 │
+│ histogram_timer_rego_query_eval_ns_mean   │  13931 │
+│ histogram_timer_rego_query_eval_ns_median │  11400 │
+│ histogram_timer_rego_query_eval_ns_min    │   7600 │
+│ histogram_timer_rego_query_eval_ns_stddev │   8886 │
+└───────────────────────────────────────────┴────────┘
+┌───────────────────────────────────────────┬────────┐
+│ samples                                   │  50931 │
+│ ns/op                                     │  25150 │
+│ B/op                                      │   4253 │
+│ allocs/op                                 │     71 │
+│ histogram_timer_rego_query_eval_ns_75%    │  16501 │
+│ histogram_timer_rego_query_eval_ns_90%    │  21911 │
+│ histogram_timer_rego_query_eval_ns_95%    │  28266 │
+│ histogram_timer_rego_query_eval_ns_99%    │  96941 │
+│ histogram_timer_rego_query_eval_ns_99.9%  │ 652086 │
+│ histogram_timer_rego_query_eval_ns_99.99% │ 656326 │
+│ histogram_timer_rego_query_eval_ns_count  │  50931 │
+│ histogram_timer_rego_query_eval_ns_max    │ 656326 │
+│ histogram_timer_rego_query_eval_ns_mean   │  16734 │
+│ histogram_timer_rego_query_eval_ns_median │  11001 │
+│ histogram_timer_rego_query_eval_ns_min    │   7501 │
+│ histogram_timer_rego_query_eval_ns_stddev │  35084 │
+└───────────────────────────────────────────┴────────┘
+┌───────────────────────────────────────────┬────────┐
+│ samples                                   │  60886 │
+│ ns/op                                     │  19441 │
+│ B/op                                      │   4252 │
+│ allocs/op                                 │     71 │
+│ histogram_timer_rego_query_eval_ns_75%    │  10975 │
+│ histogram_timer_rego_query_eval_ns_90%    │  15611 │
+│ histogram_timer_rego_query_eval_ns_95%    │  19131 │
+│ histogram_timer_rego_query_eval_ns_99%    │  31645 │
+│ histogram_timer_rego_query_eval_ns_99.9%  │ 238090 │
+│ histogram_timer_rego_query_eval_ns_99.99% │ 238510 │
+│ histogram_timer_rego_query_eval_ns_count  │  60886 │
+│ histogram_timer_rego_query_eval_ns_max    │ 238510 │
+│ histogram_timer_rego_query_eval_ns_mean   │  11291 │
+│ histogram_timer_rego_query_eval_ns_median │   9800 │
+│ histogram_timer_rego_query_eval_ns_min    │   7400 │
+│ histogram_timer_rego_query_eval_ns_stddev │  10868 │
+└───────────────────────────────────────────┴────────┘

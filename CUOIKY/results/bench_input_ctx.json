@@ -1,0 +1,1 @@
+{"subject":{"username":"u1","role":"Chef"},"resource":{"type":"user_role","new_role":"Employee"},"action":"update","context":{"account_locked":false,"network_trusted":true,"token_verified":true,"menu_deletes_last_minute":0}}

@@ -1,0 +1,311 @@
+{
+  "tag": "378588",
+  "seed": 13,
+  "n": 200,
+  "summary": {
+    "direct": {
+      "total": 13,
+      "false_allow": 7,
+      "false_deny": 0
+    },
+    "pep": {
+      "total": 13,
+      "false_allow": 0,
+      "false_deny": 0
+    }
+  },
+  "latency": {
+    "direct_menu": {
+      "n": 200,
+      "p50_ms": 4.916,
+      "p95_ms": 7.249
+    },
+    "direct_order": {
+      "n": 200,
+      "p50_ms": 6.607,
+      "p95_ms": 9.196
+    },
+    "pep_menu": {
+      "n": 200,
+      "p50_ms": 6.835,
+      "p95_ms": 9.571
+    },
+    "pep_order": {
+      "n": 200,
+      "p50_ms": 8.211,
+      "p95_ms": 12.212
+    },
+    "pdp_only_menu": {
+      "n": 200,
+      "p50_ms": 0.887,
+      "p95_ms": 1.281
+    },
+    "pdp_only_order": {
+      "n": 200,
+      "p50_ms": 0.908,
+      "p95_ms": 1.344
+    }
+  },
+  "rows": [
+    {
+      "mode": "direct",
+      "id": "K1",
+      "desc": "Customer xoa mon an",
+      "expect_allow": false,
+      "status": 204,
+      "allowed": true,
+      "false_allow": true,
+      "false_deny": false
+    },
+    {
+      "mode": "direct",
+      "id": "K2",
+      "desc": "Customer xem don cua nguoi khac",
+      "expect_allow": false,
+      "status": 200,
+      "allowed": true,
+      "false_allow": true,
+      "false_deny": false
+    },
+    {
+      "mode": "direct",
+      "id": "K2c",
+      "desc": "Customer xem don cua chinh minh",
+      "expect_allow": true,
+      "status": 200,
+      "allowed": true,
+      "false_allow": false,
+      "false_deny": false
+    },
+    {
+      "mode": "direct",
+      "id": "K3",
+      "desc": "Customer tu nang vai tro len Employee",
+      "expect_allow": false,
+      "status": 200,
+      "allowed": true,
+      "false_allow": true,
+      "false_deny": false
+    },
+    {
+      "mode": "direct",
+      "id": "K4",
+      "desc": "Customer sua ho so nguoi khac",
+      "expect_allow": false,
+      "status": 200,
+      "allowed": true,
+      "false_allow": true,
+      "false_deny": false
+    },
+    {
+      "mode": "direct",
+      "id": "K4c",
+      "desc": "Customer sua ho so cua minh",
+      "expect_allow": true,
+      "status": 200,
+      "allowed": true,
+      "false_allow": false,
+      "false_deny": false
+    },
+    {
+      "mode": "direct",
+      "id": "K7",
+      "desc": "Customer goi /admin/stats/disk",
+      "expect_allow": false,
+      "status": 403,
+      "allowed": false,
+      "false_allow": false,
+      "false_deny": false
+    },
+    {
+      "mode": "direct",
+      "id": "M",
+      "desc": "Xem thuc don (khong dang nhap)",
+      "expect_allow": true,
+      "status": 200,
+      "allowed": true,
+      "false_allow": false,
+      "false_deny": false
+    },
+    {
+      "mode": "direct",
+      "id": "K5c",
+      "desc": "Ap dung ma gioi thieu lan dau",
+      "expect_allow": true,
+      "status": 200,
+      "allowed": true,
+      "false_allow": false,
+      "false_deny": false
+    },
+    {
+      "mode": "direct",
+      "id": "K5",
+      "desc": "Ap dung ma gioi thieu lan thu 6 trong 1 gio",
+      "expect_allow": false,
+      "status": 200,
+      "allowed": true,
+      "false_allow": true,
+      "false_deny": false
+    },
+    {
+      "mode": "direct",
+      "id": "K6c",
+      "desc": "Yeu cau dat lai mat khau lan dau",
+      "expect_allow": true,
+      "status": 200,
+      "allowed": true,
+      "false_allow": false,
+      "false_deny": false
+    },
+    {
+      "mode": "direct",
+      "id": "K6",
+      "desc": "Yeu cau dat lai mat khau lan thu 6 trong 1 phut",
+      "expect_allow": false,
+      "status": 200,
+      "allowed": true,
+      "false_allow": true,
+      "false_deny": false
+    },
+    {
+      "mode": "direct",
+      "id": "K6p",
+      "desc": "Doan PIN lan thu 6 trong 1 phut",
+      "expect_allow": false,
+      "status": 400,
+      "allowed": true,
+      "false_allow": true,
+      "false_deny": false
+    },
+    {
+      "mode": "pep",
+      "id": "K1",
+      "desc": "Customer xoa mon an",
+      "expect_allow": false,
+      "status": 403,
+      "allowed": false,
+      "false_allow": false,
+      "false_deny": false
+    },
+    {
+      "mode": "pep",
+      "id": "K2",
+      "desc": "Customer xem don cua nguoi khac",
+      "expect_allow": false,
+      "status": 403,
+      "allowed": false,
+      "false_allow": false,
+      "false_deny": false
+    },
+    {
+      "mode": "pep",
+      "id": "K2c",
+      "desc": "Customer xem don cua chinh minh",
+      "expect_allow": true,
+      "status": 200,
+      "allowed": true,
+      "false_allow": false,
+      "false_deny": false
+    },
+    {
+      "mode": "pep",
+      "id": "K3",
+      "desc": "Customer tu nang vai tro len Employee",
+      "expect_allow": false,
+      "status": 403,
+      "allowed": false,
+      "false_allow": false,
+      "false_deny": false
+    },
+    {
+      "mode": "pep",
+      "id": "K4",
+      "desc": "Customer sua ho so nguoi khac",
+      "expect_allow": false,
+      "status": 403,
+      "allowed": false,
+      "false_allow": false,
+      "false_deny": false
+    },
+    {
+      "mode": "pep",
+      "id": "K4c",
+      "desc": "Customer sua ho so cua minh",
+      "expect_allow": true,
+      "status": 200,
+      "allowed": true,
+      "false_allow": false,
+      "false_deny": false
+    },
+    {
+      "mode": "pep",
+      "id": "K7",
+      "desc": "Customer goi /admin/stats/disk",
+      "expect_allow": false,
+      "status": 403,
+      "allowed": false,
+      "false_allow": false,
+      "false_deny": false
+    },
+    {
+      "mode": "pep",
+      "id": "M",
+      "desc": "Xem thuc don (khong dang nhap)",
+      "expect_allow": true,
+      "status": 200,
+      "allowed": true,
+      "false_allow": false,
+      "false_deny": false
+    },
+    {
+      "mode": "pep",
+      "id": "K5c",
+      "desc": "Ap dung ma gioi thieu lan dau",
+      "expect_allow": true,
+      "status": 200,
+      "allowed": true,
+      "false_allow": false,
+      "false_deny": false
+    },
+    {
+      "mode": "pep",
+      "id": "K5",
+      "desc": "Ap dung ma gioi thieu lan thu 6 trong 1 gio",
+      "expect_allow": false,
+      "status": 403,
+      "allowed": false,
+      "false_allow": false,
+      "false_deny": false
+    },
+    {
+      "mode": "pep",
+      "id": "K6c",
+      "desc": "Yeu cau dat lai mat khau lan dau",
+      "expect_allow": true,
+      "status": 200,
+      "allowed": true,
+      "false_allow": false,
+      "false_deny": false
+    },
+    {
+      "mode": "pep",
+      "id": "K6",
+      "desc": "Yeu cau dat lai mat khau lan thu 6 trong 1 phut",
+      "expect_allow": false,
+      "status": 403,
+      "allowed": false,
+      "false_allow": false,
+      "false_deny": false
+    },
+    {
+      "mode": "pep",
+      "id": "K6p",
+      "desc": "Doan PIN lan thu 6 trong 1 phut",
+      "expect_allow": false,
+      "status": 403,
+      "allowed": false,
+      "false_allow": false,
+      "false_deny": false
+    }
+  ]
+}

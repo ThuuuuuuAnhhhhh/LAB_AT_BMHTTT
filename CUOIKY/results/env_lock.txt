@@ -1,0 +1,21 @@
+=== Moi truong da dung 
+Fri 10/30/2026 
+11:36 PM
+
+Microsoft Windows [Version 10.0.26200.9711]
+Docker client 29.8.2, server 29.8.2
+git version 2.56.0.windows.2
+Version: 1.21.2
+Build Commit: 3f7474e6b3c631821d8aac25ca444f7e75a56483-dirty
+Build Timestamp: 2026-10-12T13:42:18Z
+Build Hostname: 
+Go Version: go1.27.2
+Platform: linux/amd64
+Rego Version: v1
+WebAssembly: available
+opa image: openpolicyagent/opa@sha256:7459fa69661242c8983d6e4116779550cbb17608f1110ddcd4e9e24da4dcb0e5
+python image: python@sha256:12316debbfb86890f6b2d825820612741ba527ad5a44e3902759141d572bfe8f
+postgres image: postgres@sha256:35ce2187f2f7fb75e8e79493e13743596c21eb3789ff41ece145ae04d06e93a5
+DVR commit: 
+d32d09972aec7830f5f1d4a5d274cac7aae7eb82
+PEP chi dung thu vien chuan cua Python, khong co requirements.txt ngoai image python:3.12-slim 

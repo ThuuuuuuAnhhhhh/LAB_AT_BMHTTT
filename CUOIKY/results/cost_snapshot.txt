@@ -1,0 +1,8 @@
+=== Chi phi tai nguyen khi chiu tai (moi dong la mot lan lay mau) 
+Dau tien la luc nghi, sau do la khi run_live dang chay 
+nghi  pepfast  cpu 0.01%  bo nho 14.88MiB / 7.683GiB
+nghi  opa-pdp  cpu 0.05%  bo nho 14.83MiB / 7.683GiB
+nghi  damn-vulnerable-restaurant-api-game-web-1  cpu 2.84%  bo nho 133.8MiB / 7.683GiB
+tai   pepfast  cpu 2.71%  bo nho 15.26MiB / 7.683GiB
+tai   opa-pdp  cpu 6.49%  bo nho 16.41MiB / 7.683GiB
+tai   damn-vulnerable-restaurant-api-game-web-1  cpu 71.06%  bo nho 133.2MiB / 7.683GiB

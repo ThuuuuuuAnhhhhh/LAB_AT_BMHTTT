@@ -1,0 +1,219 @@
+{
+ "ablation": {
+  "D1_account_locked": {
+   "false_allow": 3,
+   "false_deny": 0,
+   "scenarios_changed": [
+    "C08",
+    "C09",
+    "C10"
+   ]
+  },
+  "D2_mass_delete": {
+   "false_allow": 1,
+   "false_deny": 0,
+   "scenarios_changed": [
+    "C07"
+   ]
+  },
+  "D3_untrusted_network_sensitive": {
+   "false_allow": 1,
+   "false_deny": 0,
+   "scenarios_changed": [
+    "C02"
+   ]
+  },
+  "D4_unverified_token_sensitive": {
+   "false_allow": 2,
+   "false_deny": 0,
+   "scenarios_changed": [
+    "C03",
+    "C04"
+   ]
+  },
+  "P01_menu_read": {
+   "false_allow": 0,
+   "false_deny": 4,
+   "scenarios_changed": [
+    "C12",
+    "H03",
+    "M14",
+    "S01"
+   ]
+  },
+  "P02_menu_write_staff": {
+   "false_allow": 0,
+   "false_deny": 6,
+   "scenarios_changed": [
+    "C06",
+    "H02",
+    "M13",
+    "S02",
+    "S03",
+    "S07"
+   ]
+  },
+  "P03_order_read_owner": {
+   "false_allow": 0,
+   "false_deny": 4,
+   "scenarios_changed": [
+    "C11",
+    "H07",
+    "M12",
+    "S05"
+   ]
+  },
+  "P04_role_update_chef": {
+   "false_allow": 0,
+   "false_deny": 3,
+   "scenarios_changed": [
+    "C01",
+    "E01",
+    "H14"
+   ]
+  },
+  "P05_profile_update_own": {
+   "false_allow": 0,
+   "false_deny": 4,
+   "scenarios_changed": [
+    "C05",
+    "E04",
+    "H18",
+    "H20"
+   ]
+  },
+  "P06_coupon_apply_limited": {
+   "false_allow": 0,
+   "false_deny": 2,
+   "scenarios_changed": [
+    "E07",
+    "H23"
+   ]
+  },
+  "P07_password_reset_limited": {
+   "false_allow": 0,
+   "false_deny": 2,
+   "scenarios_changed": [
+    "E10",
+    "H27"
+   ]
+  },
+  "P08_admin_stats_chef": {
+   "false_allow": 0,
+   "false_deny": 2,
+   "scenarios_changed": [
+    "E12",
+    "H32"
+   ]
+  }
+ },
+ "conflict": {
+  "all_conflicts_resolved_by_deny": true,
+  "conflict_rate_pct_of_grid": 37.08,
+  "conflict_rate_pct_of_permitted": 58.55,
+  "conflicts": 356,
+  "conflicts_by_deny_rule": {
+   "D1_account_locked": 304,
+   "D2_mass_delete": 32,
+   "D3_untrusted_network_sensitive": 32,
+   "D4_unverified_token_sensitive": 56
+  },
+  "conflicts_in_benign_context": 0,
+  "conflicts_in_ctx_scenarios": 7,
+  "grid_size": 960,
+  "requests_with_a_permit_rule": 608,
+  "variant_allows_but_base_denies": 0,
+  "variant_blocks_extra": 356
+ },
+ "coverage": {
+  "all": {
+   "pair_coverage_pct": 100,
+   "pairs_hit": 10,
+   "pairs_total": 10,
+   "rule_coverage_pct": 100,
+   "rules_hit": 12,
+   "rules_never_hit": [],
+   "rules_total": 12
+  },
+  "dev": {
+   "pair_coverage_pct": 90,
+   "pairs_hit": 9,
+   "pairs_total": 10,
+   "rule_coverage_pct": 67,
+   "rules_hit": 8,
+   "rules_never_hit": [
+    "D1_account_locked",
+    "D2_mass_delete",
+    "D3_untrusted_network_sensitive",
+    "D4_unverified_token_sensitive"
+   ],
+   "rules_total": 12
+  },
+  "dev_plus_heldout": {
+   "pair_coverage_pct": 100,
+   "pairs_hit": 10,
+   "pairs_total": 10,
+   "rule_coverage_pct": 67,
+   "rules_hit": 8,
+   "rules_never_hit": [
+    "D1_account_locked",
+    "D2_mass_delete",
+    "D3_untrusted_network_sensitive",
+    "D4_unverified_token_sensitive"
+   ],
+   "rules_total": 12
+  }
+ },
+ "errors": {
+  "ctx_abac": {
+   "false_allow": 7,
+   "false_deny": 0,
+   "total": 12
+  },
+  "ctx_variant": {
+   "false_allow": 0,
+   "false_deny": 0,
+   "total": 12
+  },
+  "dev_abac": {
+   "false_allow": 0,
+   "false_deny": 0,
+   "total": 22
+  },
+  "dev_variant": {
+   "false_allow": 0,
+   "false_deny": 0,
+   "total": 22
+  },
+  "heldout_abac": {
+   "false_allow": 0,
+   "false_deny": 0,
+   "total": 33
+  },
+  "heldout_variant": {
+   "false_allow": 0,
+   "false_deny": 0,
+   "total": 33
+  },
+  "mut_abac": {
+   "false_allow": 0,
+   "false_deny": 0,
+   "total": 14
+  },
+  "mut_variant": {
+   "false_allow": 0,
+   "false_deny": 0,
+   "total": 14
+  }
+ },
+ "leakage": {
+  "dup_ctx": 0,
+  "dup_dev": 0,
+  "dup_heldout": 0,
+  "dup_mut": 0,
+  "overlap_dev_ctx": 0,
+  "overlap_dev_heldout": 0,
+  "overlap_heldout_ctx": 0,
+  "overlap_mut_others": 0
+ }
+}

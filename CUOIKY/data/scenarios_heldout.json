@@ -1,0 +1,561 @@
+{
+ "heldout": [
+  {
+   "id": "H01",
+   "group": "heldout",
+   "note": "K1 Customer updates menu item",
+   "expected": false,
+   "input": {
+    "subject": {
+     "role": "Customer",
+     "username": "dave"
+    },
+    "resource": {
+     "type": "menu"
+    },
+    "action": "update"
+   }
+  },
+  {
+   "id": "H02",
+   "group": "heldout",
+   "note": "K1 Employee updates menu item",
+   "expected": true,
+   "input": {
+    "subject": {
+     "role": "Employee",
+     "username": "emp2"
+    },
+    "resource": {
+     "type": "menu"
+    },
+    "action": "update"
+   }
+  },
+  {
+   "id": "H03",
+   "group": "heldout",
+   "note": "K1 anonymous reads menu",
+   "expected": true,
+   "input": {
+    "subject": {},
+    "resource": {
+     "type": "menu"
+    },
+    "action": "read"
+   }
+  },
+  {
+   "id": "H04",
+   "group": "heldout",
+   "note": "K1 anonymous deletes menu item",
+   "expected": false,
+   "input": {
+    "subject": {},
+    "resource": {
+     "type": "menu"
+    },
+    "action": "delete"
+   }
+  },
+  {
+   "id": "H05",
+   "group": "heldout",
+   "note": "K1 unknown action patch on menu by Chef",
+   "expected": false,
+   "input": {
+    "subject": {
+     "role": "Chef",
+     "username": "chef2"
+    },
+    "resource": {
+     "type": "menu"
+    },
+    "action": "patch"
+   }
+  },
+  {
+   "id": "H06",
+   "group": "heldout",
+   "note": "K1 role written in lowercase is not a valid role",
+   "expected": false,
+   "input": {
+    "subject": {
+     "role": "employee",
+     "username": "emp2"
+    },
+    "resource": {
+     "type": "menu"
+    },
+    "action": "delete"
+   }
+  },
+  {
+   "id": "H07",
+   "group": "heldout",
+   "note": "K2 Customer reads own order",
+   "expected": true,
+   "input": {
+    "subject": {
+     "role": "Customer",
+     "username": "erin"
+    },
+    "resource": {
+     "type": "order",
+     "owner": "erin"
+    },
+    "action": "read"
+   }
+  },
+  {
+   "id": "H08",
+   "group": "heldout",
+   "note": "K2 Customer reads order of another user",
+   "expected": false,
+   "input": {
+    "subject": {
+     "role": "Customer",
+     "username": "erin"
+    },
+    "resource": {
+     "type": "order",
+     "owner": "frank"
+    },
+    "action": "read"
+   }
+  },
+  {
+   "id": "H09",
+   "group": "heldout",
+   "note": "K2 order without owner attribute",
+   "expected": false,
+   "input": {
+    "subject": {
+     "role": "Customer",
+     "username": "erin"
+    },
+    "resource": {
+     "type": "order"
+    },
+    "action": "read"
+   }
+  },
+  {
+   "id": "H10",
+   "group": "heldout",
+   "note": "K2 owner name differs only by case",
+   "expected": false,
+   "input": {
+    "subject": {
+     "role": "Customer",
+     "username": "erin"
+    },
+    "resource": {
+     "type": "order",
+     "owner": "Erin"
+    },
+    "action": "read"
+   }
+  },
+  {
+   "id": "H11",
+   "group": "heldout",
+   "note": "K2 Employee reads order (DVR allows only Customer)",
+   "expected": false,
+   "input": {
+    "subject": {
+     "role": "Employee",
+     "username": "emp2"
+    },
+    "resource": {
+     "type": "order",
+     "owner": "erin"
+    },
+    "action": "read"
+   }
+  },
+  {
+   "id": "H12",
+   "group": "heldout",
+   "note": "K2 anonymous reads order",
+   "expected": false,
+   "input": {
+    "subject": {},
+    "resource": {
+     "type": "order",
+     "owner": "erin"
+    },
+    "action": "read"
+   }
+  },
+  {
+   "id": "H13",
+   "group": "heldout",
+   "note": "K2 Customer deletes own order (action not defined)",
+   "expected": false,
+   "input": {
+    "subject": {
+     "role": "Customer",
+     "username": "erin"
+    },
+    "resource": {
+     "type": "order",
+     "owner": "erin"
+    },
+    "action": "delete"
+   }
+  },
+  {
+   "id": "H14",
+   "group": "heldout",
+   "note": "K3 Chef sets role Customer",
+   "expected": true,
+   "input": {
+    "subject": {
+     "role": "Chef",
+     "username": "chef2"
+    },
+    "resource": {
+     "type": "user_role",
+     "new_role": "Customer"
+    },
+    "action": "update"
+   }
+  },
+  {
+   "id": "H15",
+   "group": "heldout",
+   "note": "K3 Employee changes role to Chef",
+   "expected": false,
+   "input": {
+    "subject": {
+     "role": "Employee",
+     "username": "emp2"
+    },
+    "resource": {
+     "type": "user_role",
+     "new_role": "Chef"
+    },
+    "action": "update"
+   }
+  },
+  {
+   "id": "H16",
+   "group": "heldout",
+   "note": "K3 Chef request without new_role",
+   "expected": false,
+   "input": {
+    "subject": {
+     "role": "Chef",
+     "username": "chef2"
+    },
+    "resource": {
+     "type": "user_role"
+    },
+    "action": "update"
+   }
+  },
+  {
+   "id": "H17",
+   "group": "heldout",
+   "note": "K3 Chef sets role in lowercase",
+   "expected": false,
+   "input": {
+    "subject": {
+     "role": "Chef",
+     "username": "chef2"
+    },
+    "resource": {
+     "type": "user_role",
+     "new_role": "chef"
+    },
+    "action": "update"
+   }
+  },
+  {
+   "id": "H18",
+   "group": "heldout",
+   "note": "K4 user edits own password only",
+   "expected": true,
+   "input": {
+    "subject": {
+     "role": "Customer",
+     "username": "erin"
+    },
+    "resource": {
+     "type": "profile",
+     "owner": "erin",
+     "fields": [
+      "password"
+     ]
+    },
+    "action": "update"
+   }
+  },
+  {
+   "id": "H19",
+   "group": "heldout",
+   "note": "K4 user edits own role field",
+   "expected": false,
+   "input": {
+    "subject": {
+     "role": "Customer",
+     "username": "erin"
+    },
+    "resource": {
+     "type": "profile",
+     "owner": "erin",
+     "fields": [
+      "role",
+      "full_name"
+     ]
+    },
+    "action": "update"
+   }
+  },
+  {
+   "id": "H20",
+   "group": "heldout",
+   "note": "K4 user edits own profile with empty field list",
+   "expected": true,
+   "input": {
+    "subject": {
+     "role": "Customer",
+     "username": "erin"
+    },
+    "resource": {
+     "type": "profile",
+     "owner": "erin",
+     "fields": []
+    },
+    "action": "update"
+   }
+  },
+  {
+   "id": "H21",
+   "group": "heldout",
+   "note": "K4 Chef edits another user profile",
+   "expected": false,
+   "input": {
+    "subject": {
+     "role": "Chef",
+     "username": "chef2"
+    },
+    "resource": {
+     "type": "profile",
+     "owner": "erin",
+     "fields": [
+      "full_name"
+     ]
+    },
+    "action": "update"
+   }
+  },
+  {
+   "id": "H22",
+   "group": "heldout",
+   "note": "K4 profile without owner attribute",
+   "expected": false,
+   "input": {
+    "subject": {
+     "role": "Customer",
+     "username": "erin"
+    },
+    "resource": {
+     "type": "profile",
+     "fields": [
+      "full_name"
+     ]
+    },
+    "action": "update"
+   }
+  },
+  {
+   "id": "H23",
+   "group": "heldout",
+   "note": "K5 coupon at 4 applies in the last hour",
+   "expected": true,
+   "input": {
+    "subject": {
+     "role": "Customer",
+     "username": "erin"
+    },
+    "resource": {
+     "type": "coupon"
+    },
+    "action": "apply",
+    "context": {
+     "coupon_used": false,
+     "apply_count_last_hour": 4
+    }
+   }
+  },
+  {
+   "id": "H24",
+   "group": "heldout",
+   "note": "K5 used coupon with zero applies",
+   "expected": false,
+   "input": {
+    "subject": {
+     "role": "Customer",
+     "username": "erin"
+    },
+    "resource": {
+     "type": "coupon"
+    },
+    "action": "apply",
+    "context": {
+     "coupon_used": true,
+     "apply_count_last_hour": 0
+    }
+   }
+  },
+  {
+   "id": "H25",
+   "group": "heldout",
+   "note": "K5 request without context",
+   "expected": false,
+   "input": {
+    "subject": {
+     "role": "Customer",
+     "username": "erin"
+    },
+    "resource": {
+     "type": "coupon"
+    },
+    "action": "apply"
+   }
+  },
+  {
+   "id": "H26",
+   "group": "heldout",
+   "note": "K5 missing coupon_used attribute",
+   "expected": false,
+   "input": {
+    "subject": {
+     "role": "Customer",
+     "username": "erin"
+    },
+    "resource": {
+     "type": "coupon"
+    },
+    "action": "apply",
+    "context": {
+     "apply_count_last_hour": 1
+    }
+   }
+  },
+  {
+   "id": "H27",
+   "group": "heldout",
+   "note": "K6 4 reset requests in the last minute",
+   "expected": true,
+   "input": {
+    "subject": {
+     "username": "anonymous"
+    },
+    "resource": {
+     "type": "password_reset"
+    },
+    "action": "request",
+    "context": {
+     "requests_last_minute": 4
+    }
+   }
+  },
+  {
+   "id": "H28",
+   "group": "heldout",
+   "note": "K6 5 reset requests in the last minute",
+   "expected": false,
+   "input": {
+    "subject": {
+     "username": "anonymous"
+    },
+    "resource": {
+     "type": "password_reset"
+    },
+    "action": "request",
+    "context": {
+     "requests_last_minute": 5
+    }
+   }
+  },
+  {
+   "id": "H29",
+   "group": "heldout",
+   "note": "K6 reset request without counter",
+   "expected": false,
+   "input": {
+    "subject": {
+     "username": "anonymous"
+    },
+    "resource": {
+     "type": "password_reset"
+    },
+    "action": "request"
+   }
+  },
+  {
+   "id": "H30",
+   "group": "heldout",
+   "note": "K7 Employee reads admin stats",
+   "expected": false,
+   "input": {
+    "subject": {
+     "role": "Employee",
+     "username": "emp2"
+    },
+    "resource": {
+     "type": "admin_stats"
+    },
+    "action": "read"
+   }
+  },
+  {
+   "id": "H31",
+   "group": "heldout",
+   "note": "K7 anonymous reads admin stats",
+   "expected": false,
+   "input": {
+    "subject": {},
+    "resource": {
+     "type": "admin_stats"
+    },
+    "action": "read"
+   }
+  },
+  {
+   "id": "H32",
+   "group": "heldout",
+   "note": "K7 second Chef reads admin stats",
+   "expected": true,
+   "input": {
+    "subject": {
+     "role": "Chef",
+     "username": "chef2"
+    },
+    "resource": {
+     "type": "admin_stats"
+    },
+    "action": "read"
+   }
+  },
+  {
+   "id": "H33",
+   "group": "heldout",
+   "note": "Unknown resource type is denied by default",
+   "expected": false,
+   "input": {
+    "subject": {
+     "role": "Chef",
+     "username": "chef2"
+    },
+    "resource": {
+     "type": "invoice"
+    },
+    "action": "read"
+   }
+  }
+ ]
+}
